@@ -6,12 +6,22 @@ import { api } from '@/services/api';
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   return (
     <form
       onSubmit={async (event) => {
         event.preventDefault();
-        await api('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) });
-        setSent(true);
+        setError('');
+        setLoading(true);
+        try {
+          await api('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) });
+          setSent(true);
+        } catch (err) {
+          setError(err instanceof Error ? err.message : 'Something went wrong.');
+        } finally {
+          setLoading(false);
+        }
       }}
     >
       <h1 className="text-2xl font-semibold">Reset password</h1>
@@ -31,7 +41,10 @@ export default function ForgotPasswordPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
           />
-          <Button className="mt-4 w-full">Send reset instructions</Button>
+          {error && <p className="text-sm text-red-600">{error}</p>}
+          <Button className="mt-4 w-full" disabled={loading}>
+            {loading ? 'Sending…' : 'Send reset instructions'}
+          </Button>
         </>
       )}
     </form>
