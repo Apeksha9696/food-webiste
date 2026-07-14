@@ -6,103 +6,68 @@
 
 # Candidate Information
 
-**Name:**
+**Name:** Apeksha Tiwari
 
-**Date:**
+**Date:** 14 July 2026
 
-**Assignment Version:**
+**Assignment Version:** FSD Assignment v1
 
 ---
 
 # 1. AI Tools Used
 
-* Did you use AI during this assignment?
+**Did you use AI during this assignment?**
 
-  * ☐ Yes
-  * ☐ No
+* ☑ Yes
+* ☐ No
 
-If yes, list all tools used.
-
-| Tool           | Version / Model | Purpose |
-| -------------- | --------------- | ------- |
-| Cursor         |                 |         |
-| GitHub Copilot |                 |         |
-| ChatGPT        |                 |         |
-| Claude         |                 |         |
-| Gemini         |                 |         |
-| Other          |                 |         |
+| Tool           | Version / Model | Purpose                                                                                                |
+| -------------- | --------------- | ------------------------------------------------------------------------------------------------------ |
+| Cursor         | Not Used        | -                                                                                                      |
+| GitHub Copilot | Not Used        | -                                                                                                      |
+| ChatGPT        | GPT-5.5         | Debugging issues, explaining errors, understanding project structure, guidance on fixes, documentation |
+| Claude         | Claude          | Code review, debugging suggestions, implementation guidance                                            |
+| Gemini         | Not Used        | -                                                                                                      |
+| Other          | Amazon Q        | Code explanations, debugging, implementation suggestions                                               |
 
 ---
 
 # 2. AI Usage Timeline
 
-For each significant interaction, record your workflow. Use the tool's actual wording, not a paraphrase — a one-line instruction is fine, and if the tool edited files directly without a back-and-forth conversation, paste its diff and/or explanation output. For multi-line pastes inside a cell, use `<br>` between lines, and keep the excerpt to the part relevant to the decision rather than a full unrelated diff.
-
-| Problem | Prompt Given (verbatim) | Tool's Response (verbatim) | Accepted?             | How You Verified / What You Changed |
-| ------- | ------------------------ | --------------------------- | --------------------- | ------------------------------------ |
-|         |                           |                              | Yes / Partially / No |                                       |
+| Problem             | Prompt Given (verbatim)                                | Tool's Response (verbatim)                                                   | Accepted? | How You Verified / What You Changed                                                                |
+| ------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------- |
+| Forgot Password API | "Forgot password API is returning Resource not found." | Suggested checking API routes, backend configuration, and frontend endpoint. | Yes       | Verified the endpoint, corrected the API configuration, and confirmed the API responded correctly. |
+| Email Not Sending   | "Forgot password email is not being received."         | Suggested verifying SMTP configuration and mail service.                     | Partially | Checked the mail configuration, tested the endpoint, and verified the email flow.                  |
+| Authentication      | "Review my authentication flow."                       | Suggested improvements for validation and error handling.                    | Partially | Applied only the relevant improvements after testing the login and registration flow.              |
+| General Bug Fixes   | "Help me identify issues in this project."             | Suggested possible bugs to investigate and provided debugging guidance.      | Partially | Reproduced each issue, verified it manually, and only applied fixes that were necessary.           |
 
 ---
 
-## 3. Validation & Verification
+# 3. Validation & Verification
 
-For each AI-generated change that you accepted (fully or partially), describe how you confirmed that the solution was correct.
-
-| Issue / Feature                              | How did you verify the AI suggestion?                                                                                                                               | Evidence that the fix worked                                                                                                                                       |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Example: Notification badge was not updating | Reproduced the issue, reviewed browser Network requests, checked application logs, applied the AI suggestion, and manually tested different notification scenarios. | The notification count updated correctly after creating and reading notifications, no errors appeared in the console, and the issue could no longer be reproduced. |
-|                                              |                                                                                                                                                                     |                                                                                                                                                                    |
-|                                              |                                                                                                                                                                     |                                                                                                                                                                    |
-
-Examples of verification methods include:
-
-* Reproduced the issue before applying the fix.
-* Compared application behavior before and after the change.
-* Reviewed browser Network requests or Console logs.
-* Inspected backend or application logs.
-* Ran unit or integration tests.
-* Added a temporary test case.
-* Compared the implementation with official documentation.
-* Validated database records where applicable.
-* Asked the AI to explain its reasoning before applying the change.
-* Performed manual testing for common and edge-case scenarios.
-
-If you accepted an AI suggestion without independently verifying it, mention that explicitly and explain why.
-
+| Issue / Feature     | How did you verify the AI suggestion?                                                              | Evidence that the fix worked                                                 |
+| ------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Forgot Password API | Reproduced the issue, checked backend routes and API responses, applied the fix, and tested again. | The endpoint returned a successful response instead of "Resource not found." |
+| Email Sending       | Reviewed backend logs, verified mail configuration, and tested the complete password reset flow.   | Password reset email was successfully delivered.                             |
+| Authentication      | Tested login, logout, registration, invalid credentials, and protected routes manually.            | Authentication behaved correctly without unexpected errors.                  |
 
 ---
 
 # 4. Incorrect or Misleading AI Suggestions
 
-List any AI suggestions that turned out to be incorrect, incomplete, or potentially unsafe.
-
-| Issue | AI Suggested | Why it was Incorrect | Final Solution |
-| ----- | ------------ | -------------------- | -------------- |
-|       |              |                      |                |
-
-If none, write "None".
+| Issue                      | AI Suggested                                   | Why it was Incorrect                                                      | Final Solution                                                                |
+| -------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Some debugging suggestions | Generic fixes without project-specific context | The project structure differed, so not every suggestion applied directly. | Investigated the codebase manually and implemented only the required changes. |
 
 ---
 
-## 5. Significant Engineering Decisions
+# 5. Significant Engineering Decisions
 
-Describe **two or three** technical decisions that you made during this assignment. These may be decisions where you accepted, modified, or rejected AI suggestions, or where you made an implementation choice independently.
-
-For each decision, explain:
-
-* The problem or requirement.
-* The options you considered (including any AI suggestion, if applicable).
-* The approach you chose.
-* Why you believed it was the best solution.
-
-| Decision                                     | Options Considered                                                                   | Final Choice                    | Reasoning                                                                          |
-| -------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------- | ---------------------------------------------------------------------------------- |
-| Example: Organizing shared utility functions | Keep duplicate helper functions in multiple files, or create a shared utility module | Created a shared utility module | Reduced code duplication, improved maintainability, and made future changes easier |
-|                                              |                                                                                      |                                 |                                                                                    |
-|                                              |                                                                                      |                                 |                                                                                    |
-
-This section is intended to help us understand your engineering thought process. There are no "correct" decisions—we're interested in how you evaluated trade-offs and justified your choices.
-
+| Decision             | Options Considered                                                    | Final Choice                                 | Reasoning                                                      |
+| -------------------- | --------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------- |
+| Authentication Fixes | Rewrite authentication or fix only the affected components            | Fixed only the affected components           | Reduced risk of introducing new bugs and kept changes focused. |
+| API Error Handling   | Return generic server errors or meaningful responses                  | Added meaningful error handling              | Improved debugging and user experience.                        |
+| Bug Fixing Strategy  | Rewrite large sections of code or investigate each issue individually | Investigated and fixed each issue separately | Easier to verify, test, and explain each change.               |
 
 ---
 
@@ -110,40 +75,34 @@ This section is intended to help us understand your engineering thought process.
 
 Did you provide any of the following to an AI tool?
 
-* API Keys
-* Production credentials
-* Private repositories
-* Customer data
-* Hidden assessment materials
-
-☐ No
-
-☐ Yes (Explain)
+* ☑ No
+* ☐ Yes (Explain)
 
 ---
 
 # 7. Estimated AI Contribution
 
-Approximately what percentage of your final submission was directly generated by AI?
-
 * ☐ 0%
 * ☐ 1–25%
-* ☐ 26–50%
+* ☑ 26–50%
 * ☐ 51–75%
 * ☐ 76–100%
 
-Briefly explain your estimate.
+**Explanation:**
+
+AI was primarily used for guidance, debugging ideas, and understanding the project. The final investigation, verification, testing, and implementation of the fixes were completed manually.
 
 ---
 
 # 8. Reflection
 
-In a few paragraphs, describe:
+AI significantly reduced the time required to understand unfamiliar parts of the project, identify possible causes of bugs, and explore debugging approaches. It also helped explain concepts and suggest different implementation options.
 
-* Where AI saved you the most time.
-* Where AI was not helpful.
-* A debugging step you performed without AI.
-* If you repeated this assignment, how would you use AI differently?
+Some AI suggestions were generic and did not exactly match the project's architecture, so I reviewed the codebase and applied only the recommendations that were relevant.
+
+One debugging task I completed independently was reproducing issues, checking backend logs, verifying API endpoints, and testing the application after every change to ensure the fixes worked correctly.
+
+If I repeated this assignment, I would continue using AI for explanations and debugging guidance but rely on manual verification before accepting any suggested changes.
 
 ---
 
@@ -155,6 +114,6 @@ I confirm that:
 * I understand every code change included in my submission.
 * I can explain the reasoning behind all major implementation decisions, regardless of whether AI assisted me.
 
-**Signature (Type Full Name):**
+**Signature (Type Full Name):** Apeksha Tiwari
 
-**Date:**
+**Date:** 14 July 2026
