@@ -22,22 +22,12 @@ export default function ProjectsPage() {
   });
   const form = useForm<FormValues>({ resolver: zodResolver(schema) });
   const create = async (values: FormValues) => {
-    const optimisticProject = {
-      _id: crypto.randomUUID(),
-      ...values,
-      description: values.description ?? '',
-      updatedAt: new Date().toISOString(),
-    };
-    client.setQueryData<Project[]>(['projects'], (projects = []) => [
-      optimisticProject,
-      ...projects,
-    ]);
     try {
       await api('/projects', { method: 'POST', body: JSON.stringify(values) });
       form.reset();
       await client.invalidateQueries({ queryKey: ['projects'] });
-    } catch {
-      form.setError('root', { message: 'Unable to create project' });
+    } catch (err) {
+      form.setError('root', { message: err instanceof Error ? err.message : 'Unable to create project' });
     }
   };
   return (

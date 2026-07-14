@@ -10,7 +10,7 @@ export const listProjects = async (req: Request, res: Response) =>
     'Projects retrieved',
     await ProjectModel.find({
       $or: [{ owner: req.user!.id }, { members: req.user!.id }],
-      archivedAt: null,
+      archivedAt: { $exists: false },
     })
       .populate('owner members', 'name email avatarUrl')
       .sort({ updatedAt: -1 }),

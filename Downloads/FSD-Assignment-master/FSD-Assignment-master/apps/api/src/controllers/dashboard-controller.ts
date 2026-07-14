@@ -7,7 +7,7 @@ export const dashboard = async (req: Request, res: Response) => {
   const userId = req.user!.id;
   const projects = await ProjectModel.find({
     $or: [{ owner: userId }, { members: userId }],
-    archivedAt: null,
+    archivedAt: { $exists: false },
   })
     .sort({ updatedAt: -1 })
     .limit(6);
